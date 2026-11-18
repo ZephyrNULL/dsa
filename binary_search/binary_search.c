@@ -17,7 +17,7 @@ int main(){
 
 int binary_search(int sorted[], int elem, int left, int right){
 	
-	int mid = left + (right - left) - 1;
+	int mid = left + (right - left) / 2;
 	if(left > right) return -1;
 	if(sorted[mid] == elem){
 		return mid;

@@ -8,6 +8,8 @@ struct Node {
 
 typedef struct Node node_t;
 
+
+//function to create node of the list
 node_t  *createNode(int data){
 	node_t *newnode = (node_t *)malloc(sizeof(node_t));
 
@@ -32,12 +34,50 @@ void printLinkedlist(node_t *ptr){
 
 }
 
+
+//deallocate the memory already allocated for node;
 void freeLinkedlist(node_t *ptr){
 	while(ptr != NULL){
 		node_t *next = ptr->next;
 		free(ptr);
 		ptr = next;
 	}
+}
+
+
+
+//delete a lst node
+void deleteNode(node_t **ptr, int target){
+	
+	if(ptr == NULL || *ptr == NULL){
+		return;
+	}
+	
+	
+	node_t *current = *ptr;
+	node_t *prev = NULL;
+	
+	if(current->data == target){
+		*ptr = current->next;
+		free(current);
+		return;
+	}
+	
+	while(current != NULL && current->data != target){
+		prev = current;
+		current = current->next;
+	}
+	
+	
+	//return if the target doesn't exist in the list
+	if(current == NULL){
+		return;
+	}
+	
+	prev->next = current->next;
+	free(current);
+	
+	return;
 }
 
 int main(){
@@ -54,10 +94,13 @@ int main(){
 	node2->next = node3;
 	node3->next = node4;
 	node4->next = node5;
-	
+	node5->next = NULL;
 
 	printLinkedlist(head);
+    	deleteNode(&head, 55);
+    	printLinkedlist(head);
 	freeLinkedlist(head);
+
 
 
 	return 0;
